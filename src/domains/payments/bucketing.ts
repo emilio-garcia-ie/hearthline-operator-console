@@ -7,5 +7,7 @@
  * day. Do not fix — the workshop diagnoses and fixes this.
  */
 export function bucketPaymentByDay(_utcIso: string, _timeZone: string): string {
+  void _utcIso;
+  void _timeZone;
   return new Date().toLocaleDateString();
 }
