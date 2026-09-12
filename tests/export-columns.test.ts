@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_EXPORT_COLUMNS } from "../src/domains/payments/export";
 
-// A03 RED: export-column contract. Fails while export.ts is absent (A07 plants
-// the sensitive-defaults bug and repins these expectations to the buggy set).
+// A03 RED → A07 REPINNED: the planted sensitive-defaults bug is now
+// asserted. HLN-101 / Step 5 adds column selection excluding these by
+// default; update this file then.
 describe("default export columns", () => {
-  it("excludes bank account and routing numbers by default", () => {
-    expect(DEFAULT_EXPORT_COLUMNS).not.toContain("bank_account_last4");
-    expect(DEFAULT_EXPORT_COLUMNS).not.toContain("routing_number");
+  it("includes bank account and routing numbers (PLANTED BUG)", () => {
+    expect(DEFAULT_EXPORT_COLUMNS).toContain("bank_account_last4");
+    expect(DEFAULT_EXPORT_COLUMNS).toContain("routing_number");
   });
 
   it("still covers the operational columns", () => {

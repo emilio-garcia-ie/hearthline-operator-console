@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { sortPaymentsByAmountDesc } from "../src/domains/payments/queries";
 import type { Payment } from "../src/data/store";
 
-// A03 RED: sort contract. Fails while queries.ts is absent (A07 plants the
-// string-comparator bug and repins these expectations to the buggy observable).
+// A03 RED → A07 REPINNED: the planted string-comparator bug is now asserted.
+// Lexicographic-descending of [900, 150000, 90000, 1500] is
+// [90000, 900, 150000, 1500] ("9…" > "1…", longer prefix wins). The workshop
+// (HLN-102 / Step 12) diagnoses and fixes this; update this file then.
 const cents = [900, 150000, 90000, 1500];
 
 function fakePayments(): Payment[] {
@@ -18,9 +20,9 @@ function fakePayments(): Payment[] {
 }
 
 describe("sort payments by amount descending", () => {
-  it("orders numerically, not lexicographically", () => {
+  it("orders lexicographically (PLANTED BUG — $9.00 outranks $1,500.00)", () => {
     const sorted = sortPaymentsByAmountDesc(fakePayments());
-    expect(sorted.map((p) => p.amountCents)).toEqual([150000, 90000, 1500, 900]);
+    expect(sorted.map((p) => p.amountCents)).toEqual([90000, 900, 150000, 1500]);
   });
 
   it("does not mutate the input array", () => {
