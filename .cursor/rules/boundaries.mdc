@@ -1,0 +1,13 @@
+---
+description: Bounded-context boundaries — public index.ts APIs only
+globs: src/domains/**
+alwaysApply: false
+---
+
+# Boundary rules
+
+- Domains: Property, Leasing, Operations, Payments under `src/domains/<name>/`.
+- Each domain exposes its public API ONLY through its own `index.ts`.
+- NO cross-domain imports of internal files (`../leasing/lease-service` from Payments is forbidden; `@/domains/leasing` is required).
+- New domains (e.g. Inspections) follow the same layout: `index.ts`, services, `lib/`, colocated `.cursor/rules/*-rules.mdc` optional.
+- Public functions in `src/domains/*/lib/` carry JSDoc comments.

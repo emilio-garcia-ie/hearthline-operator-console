@@ -1,0 +1,12 @@
+---
+alwaysApply: true
+---
+
+# Hearthline root standards
+
+- Money is integer cents everywhere (`src/lib/money.ts`). Never floats.
+- Timestamps are UTC instants; bucket to property-local day only at the edge (`src/lib/time.ts`).
+- No direct commits to `main`. Work on ticket branches (`HLN-101-*`).
+- Domains communicate ONLY through `src/domains/<name>/index.ts` (see `.cursor/rules/boundaries.mdc`).
+- API routes validate with Zod and return plain `Response` (see `api-routes.mdc`).
+- Tickets live in `docs/tickets/`. The one with your name on it is yours.

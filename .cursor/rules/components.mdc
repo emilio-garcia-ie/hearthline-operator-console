@@ -1,0 +1,12 @@
+---
+description: Tremor + Tailwind UI conventions for Hearthline screens
+globs: src/components/**, src/app/**/page.tsx
+alwaysApply: false
+---
+
+# Component rules
+
+- Server components by default; `"use client"` only for interactivity.
+- Tremor (`Card`, `Metric`, `Title`, `Text`, `Grid`) for metrics; plain Tailwind tables for data grids.
+- Money displayed via `formatCents()`; UTC instants shown with `Z` suffix, never silently localized.
+- Keep components under 200 lines; extract subcomponents into the same directory.

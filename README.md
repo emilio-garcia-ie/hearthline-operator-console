@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hearthline-operator-console
 
-## Getting Started
+Hearthline is a residential property management platform (fictional).
+This repo is the **operator console** — the internal tool Hearthline's
+own staff use to watch money move: payments, refunds, payouts.
 
-First, run the development server:
+> Case-study repo for an unofficial Cursor workshop. All data is
+> generated; Hearthline and its merchants are fictional.
+
+## Quickstart (Step 2: your first ticket is HLN-101)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:3000
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Conventions (the only two that matter)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Money is integer cents. No floats, ever.
+2. Timestamps are UTC. Bucket to local time only at the edge.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Both live in `.cursor/rules/`. Three planted bugs each break one of them —
+finding them is the workshop (HLN-102).
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/domains/` — Property, Leasing, Operations, Payments (public `index.ts` only)
+- `src/app/` — five screens + Zod-validated API routes
+- `src/data/` — deterministic in-memory seed (resets on restart)
+- `docs/tickets/` — HLN-101, HLN-102, HLN-103
+- `.cursor/` — rules, skills, agents, push-blocking hook

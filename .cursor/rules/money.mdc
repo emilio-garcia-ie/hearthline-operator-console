@@ -1,0 +1,13 @@
+---
+description: Integer-cents money handling for Hearthline domain and lib code
+globs: src/domains/**/lib/**, src/lib/**
+alwaysApply: false
+---
+
+# Money rules
+
+- Store and compute in integer cents. `$1,500.00` is `150000`.
+- Never use floats for money. Never `parseFloat` an amount.
+- Format to display strings only at the edge via `formatCents()`.
+- Sorting or comparing amounts compares NUMBERS, never strings.
+- Fees: integer math only (`lateFeeCents` pattern: multiply then divide, round once).

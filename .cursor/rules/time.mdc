@@ -1,0 +1,12 @@
+---
+description: UTC storage and property-local day bucketing
+globs: src/domains/**, src/lib/**
+alwaysApply: false
+---
+
+# Time rules
+
+- Store ISO-8601 UTC instants (`...Z`). Never server-local time, never `toLocaleDateString()` for logic.
+- Bucket to a property-local calendar day ONLY at the edge with `toPropertyLocalDay(utcIso, timeZone)`.
+- Compare instants with `Date.parse()` (numbers), never formatted strings.
+- Tests must cover Hawaii (UTC-10), Alaska (UTC-9), and Guam (UTC+10) bucketing.

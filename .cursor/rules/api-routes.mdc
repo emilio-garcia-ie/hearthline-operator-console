@@ -1,0 +1,13 @@
+---
+description: Zod-validated Next.js API routes returning plain Response
+globs: src/app/api/**
+alwaysApply: false
+---
+
+# API route rules
+
+- Validate every input (query, params, body) with Zod BEFORE processing.
+- On invalid input return 400 with `{ error, issues? }`.
+- Return plain `Response` / `Response.json()` (no `next/server` import needed).
+- Reuse domain services (`src/domains/*/index.ts`) — no direct store access from routes.
+- Every new endpoint ships with an integration test in `tests/api.test.ts`.
