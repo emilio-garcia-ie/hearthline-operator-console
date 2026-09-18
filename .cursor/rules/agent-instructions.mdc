@@ -1,0 +1,14 @@
+---
+description: Hearthline agent scope, evidence, and additive workshop preservation
+alwaysApply: true
+---
+
+# Agent instructions
+
+- Read `AGENTS.md`, `docs/ORG-STANDARDS.md`, and the assigned ticket before acting.
+- Preserve existing rules, skills, agents, hooks.json, tickets HLN-101–103, and domain implementations during Phase A.
+- Never fix the planted string comparator in `payments/queries.ts`, sensitive default columns in `payments/export.ts`, or server-local date in `payments/bucketing.ts`. Preserve their bug-contract tests.
+- HLN-102 is diagnosis-only. Separate its monthly-total symptoms from the sort demonstration linked in queries.ts; do not silently rewrite the ticket.
+- Delegate bounded read-only reviews; require file-and-line evidence and distinguish observations from hypotheses.
+- No commits, pushes, deployment, dependency upgrades, or integration activation without separate approval.
+- `mcp.example.json` and `hooks.opt-in.json` are inactive samples. Remote providers, authentication, permissions, and host enforcement remain unverified.

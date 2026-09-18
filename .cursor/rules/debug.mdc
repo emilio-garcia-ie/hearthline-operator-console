@@ -1,0 +1,15 @@
+---
+description: Diagnosis-only debugging for the preserved Hearthline bugs
+globs: src/domains/payments/**, tests/**, docs/tickets/HLN-102.md
+alwaysApply: false
+---
+
+# Debugging
+
+- Read HLN-102 and existing sort, bucketing, export-column, and API bug-contract tests first.
+- Record symptom, expected versus observed result, minimal synthetic input, competing hypotheses, and file:line evidence.
+- For the string comparator, compare cents [900, 150000, 90000, 1500] with the existing lexicographic contract. Do not change the comparator or its assertions.
+- For monthly totals, separate UTC instants, property timezones (Honolulu, Anchorage, Guam), and the current server-local date implementation. Do not conflate this cause with sorting.
+- For export, inspect DEFAULT_EXPORT_COLUMNS and the existing synthetic bank fields; do not expose real records or fix the default leak.
+- Prefer existing offline tests over instrumentation. Any future instrumentation requires scoped approval, synthetic data, cleanup, and ignored logs.
+- Report untested hypotheses honestly. No fixes in the diagnosis session.
