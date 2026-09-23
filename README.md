@@ -1,5 +1,7 @@
 # hearthline-operator-console
 
+> Read this in: [Español](README.es.md)
+
 Hearthline is a residential property management platform (fictional).
 This repo is the **operator console** — the internal tool Hearthline's
 own staff use to watch money move: payments, refunds, payouts.
@@ -29,5 +31,5 @@ finding them is the workshop (HLN-102).
 - `src/domains/` — Property, Leasing, Operations, Payments (public `index.ts` only)
 - `src/app/` — five screens + Zod-validated API routes
 - `src/data/` — deterministic in-memory seed (resets on restart)
-- `docs/tickets/` — HLN-101, HLN-102, HLN-103
+- `docs/tickets/` — HLN-101–109 (Spanish mirrors: `docs/tickets/es/`)
 - `.cursor/` — rules, skills, agents, push-blocking hook
