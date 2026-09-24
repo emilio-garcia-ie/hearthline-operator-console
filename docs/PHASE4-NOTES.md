@@ -106,6 +106,35 @@ devDependencies — no hidden peer trick).
   M06, not a hook-semantics change. The repo-level `next lint` breakage
   recorded in M03 is closed by this task.
 
+**Correction to M02 note 2 (recorded honestly):** M02 claimed
+"--maxWorkers/--minWorkers flags unchanged." M06 found empirically that
+vitest 5 **removed `--minWorkers`** (`CACError: Unknown option --minWorkers`);
+`--maxWorkers` survives. The migration guide does not list every removed
+CLI flag; empirical suite evidence corrected the note.
+
+## M06 vitest 5 + hook toolchain alignment (2026-09-24)
+
+- `vitest.config.ts`: **zero changes needed** — the alias-only config is
+  valid in vitest 5 (with vite@8.3.0 installed as the explicit peer, see
+  M03).
+- `tests/hooks/fixtures.ts`: the fixture's legacy `.eslintrc.json`
+  (`no-unused-vars: "error"`) is dead config under eslint 9 — replaced with
+  a like-for-like flat `eslint.config.mjs` in the fixture. Identical rule
+  semantics: clean `sample.js` passes; `const unused = 1;` still fails.
+- `.cursor/hooks/ci-gate.sh` + `.cursor/hooks/post-agent-test.sh`: dropped
+  the removed `--minWorkers=1` from the `npm test` invocation; kept
+  `--maxWorkers=2`. Protection semantics unchanged: the suite must pass to
+  allow. `tests/hooks/ci-gate.test.ts` mirrors the hook args exactly as
+  before.
+- `node_modules/vitest/vitest.mjs` path check in post-agent-test.sh:
+  verified valid against the vitest 5 package layout (M02 + suite green).
+- `npm test`: **Test Files 14 passed (14), Tests 80 passed (80)** — baseline
+  count preserved. Every block-a-real-failure test still passes (they
+  passed throughout the migration); the positive-path tests now pass too
+  because lint and vitest invocations work again.
+- Diff scope: 2 hook scripts + 2 test files, 4 changed lines. No test was
+  deleted, skipped, or had its failure case removed.
+
 ## M05 next 16 source compatibility (2026-09-24)
 
 - Converted `src/app/payments/page.tsx` and `src/app/properties/page.tsx` to

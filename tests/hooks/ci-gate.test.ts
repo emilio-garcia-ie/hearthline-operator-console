@@ -12,7 +12,7 @@ const payload = () => ({ command: "git push", cwd: f.cwd });
 
 describe("ci-gate actual lint, test, and type-build checks", () => {
   it("allows when every real check passes, without pushing", () => {
-    for (const args of [["run", "lint", "--", "--no-cache"], ["test", "--", "--maxWorkers=2", "--minWorkers=1"], ["run", "build"]]) {
+    for (const args of [["run", "lint", "--", "--no-cache"], ["test", "--", "--maxWorkers=2"], ["run", "build"]]) {
       const result = spawnSync("npm", args, { cwd: f.cwd, encoding: "utf8" });
       expect(result.status, result.stdout + result.stderr).toBe(0);
     }

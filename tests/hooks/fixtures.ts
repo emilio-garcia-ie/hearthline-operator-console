@@ -18,7 +18,7 @@ export function fixture() {
       build: "tsc --noEmit --skipLibCheck --target es2017 build.ts",
     },
   }));
-  writeFileSync(path.join(cwd, ".eslintrc.json"), JSON.stringify({ root: true, env: { es2021: true }, rules: { "no-unused-vars": "error" } }));
+  writeFileSync(path.join(cwd, "eslint.config.mjs"), "export default { rules: { \"no-unused-vars\": \"error\" } };\n");
   writeFileSync(path.join(cwd, "sample.js"), "const value = 1;\nvoid value;\n");
   writeFileSync(path.join(cwd, "build.ts"), "export const value: number = 1;\n");
   writeFileSync(path.join(cwd, "sample.test.ts"), 'import { expect, it } from "vitest";\nit("adds", () => expect(1 + 1).toBe(2));\n');
