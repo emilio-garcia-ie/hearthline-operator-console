@@ -163,6 +163,25 @@ CLI flag; empirical suite evidence corrected the note.
   orders + PAST SLA chips), `/forecasts` (occupancy + projections).
 - Post-change gates: audit 0, lint clean, **80/80**, build 12/12 static.
 
+## M08 Phase B gate: clean-install full verification (2026-09-24)
+
+From `rm -rf node_modules && npm install` — **with NO flags** (the
+legacy-peer-deps crutch is gone with tremor; the tree resolves cleanly):
+
+- `npm install`: found 0 vulnerabilities, no peer conflicts.
+- `npm audit`: **0 vulnerabilities**.
+- `npm audit --omit=dev`: **0 vulnerabilities**.
+- `npm test`: **Test Files 14 passed (14), Tests 80 passed (80)**.
+- `npm run build`: **Compiled successfully; 12/12 static generation**
+  (10 named routes, unchanged source route set).
+- `npm run lint` (`eslint .`): **clean, no warnings or errors**.
+- `npm run check:parity`: **PASSED 9/9**.
+- Learner quickstart: `npm run dev` from the clean install serves the
+  dashboard with seed data (`Hearthline operator console` + rent-roll
+  metric verified over HTTP).
+
+**GATE B PASSED.**
+
 ## M05 next 16 source compatibility (2026-09-24)
 
 - Converted `src/app/payments/page.tsx` and `src/app/properties/page.tsx` to
