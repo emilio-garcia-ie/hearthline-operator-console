@@ -1,4 +1,4 @@
-import { Card, Text, Title } from "@tremor/react";
+import { Card, Text, Title } from "@/components/ui";
 import { listProperties } from "@/domains/property";
 
 export default async function PropertiesPage({

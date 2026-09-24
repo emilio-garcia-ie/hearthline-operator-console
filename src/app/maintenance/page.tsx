@@ -1,4 +1,4 @@
-import { Card, Text, Title } from "@tremor/react";
+import { Card, Text, Title } from "@/components/ui";
 import { db } from "@/data/db";
 import { isOverdue } from "@/domains/operations";
 import { listVendors } from "@/domains/operations/vendor-service";

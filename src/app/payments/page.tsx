@@ -1,4 +1,4 @@
-import { Text, Title } from "@tremor/react";
+import { Text, Title } from "@/components/ui";
 import { listPayments } from "@/domains/payments/payment-service";
 import { formatCents } from "@/lib/money";
 

@@ -1,4 +1,4 @@
-import { Card, Metric, Text, Title } from "@tremor/react";
+import { Card, Metric, Text, Title } from "@/components/ui";
 import { db } from "@/data/db";
 import { monthlyRentRoll } from "@/domains/property";
 import { formatCents } from "@/lib/money";
