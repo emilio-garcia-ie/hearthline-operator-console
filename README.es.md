@@ -19,6 +19,8 @@ npm run dev
 npm test
 ```
 
+Requiere Node.js >= 22.12.
+
 ## Convenciones (las únicas dos que importan)
 
 1. El dinero son centavos enteros. Nunca flotantes.
