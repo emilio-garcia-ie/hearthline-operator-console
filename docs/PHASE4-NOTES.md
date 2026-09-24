@@ -135,6 +135,34 @@ CLI flag; empirical suite evidence corrected the note.
 - Diff scope: 2 hook scripts + 2 test files, 4 changed lines. No test was
   deleted, skipped, or had its failure case removed.
 
+## M07 Tremor fallback + screens runtime verification (2026-09-24)
+
+- **Fallback executed per the M02 decision.** Created
+  `src/components/ui.tsx` with local `Card`, `Title`, `Text`, `Metric`
+  primitives mirroring the Tremor v3 markup semantics these screens were
+  built on (paragraph-based typography inside `rounded-lg border
+  border-stone-200 bg-white p-4 shadow-sm` cards). The single `Grid` usage
+  (dashboard, `numItemsSm={2} numItemsLg={4}`) became idiomatic Tailwind
+  `grid gap-4 sm:grid-cols-2 lg:grid-cols-4`, matching the Forecasts page's
+  existing grid pattern.
+- All 5 pages rewired from `@tremor/react` to `@/components/ui`; no
+  `src/domains` file touched (diff scope verified: 5 page files + ui.tsx +
+  manifest).
+- **Dependency resolution closure**: uninstalling @tremor/react required
+  `--legacy-peer-deps` (its own react-18 peer blocks re-resolve while it is
+  still declared), but the removal is permanent — the package is gone from
+  the manifest and tree. The subsequent discovery: **vitest 5 peerOptional
+  requires `@types/node ^22 || >=24`** while the console pinned `^20`; with
+  tremor gone, `npm install -D @types/node@^22` resolved **without any
+  flags** — the tree is now conflict-free end to end (GATE B installs
+  flagless).
+- **Runtime verification** (`next start` + headless Chrome via
+  playwright-core): 5/5 screens render with live seed data and **zero page
+  errors** — `/` (operator console + rent-roll metric), `/payments`
+  (search + Export + table), `/properties` (cards), `/maintenance` (work
+  orders + PAST SLA chips), `/forecasts` (occupancy + projections).
+- Post-change gates: audit 0, lint clean, **80/80**, build 12/12 static.
+
 ## M05 next 16 source compatibility (2026-09-24)
 
 - Converted `src/app/payments/page.tsx` and `src/app/properties/page.tsx` to
