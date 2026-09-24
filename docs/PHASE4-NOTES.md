@@ -105,3 +105,22 @@ devDependencies — no hidden peer trick).
   has no config → the like-for-like fix is a fixture-level flat config in
   M06, not a hook-semantics change. The repo-level `next lint` breakage
   recorded in M03 is closed by this task.
+
+## M05 next 16 source compatibility (2026-09-24)
+
+- Converted `src/app/payments/page.tsx` and `src/app/properties/page.tsx` to
+  the async `searchParams` pattern (Promise + await), mirroring the site's
+  proven shape. API routes untouched (verified: they take no `params`).
+- `npm run build`: compiles; **12/12 static generation**; named routes =
+  10 (5 pages + 4 API + `_not-found`), matching the source tree exactly.
+  Diff scope proves no route file was added/removed — the M01 "13/13"
+  (next 14) vs "12/12" (next 16) difference is a generation-count mechanics
+  change across majors, not a lost route. `/payments` + `/properties` are
+  now dynamic (ƒ), as expected with awaited `searchParams`.
+- `npm test`: unchanged at 77/80 (same 3 fixture-config-rooted failures,
+  M06 scope); domain/CSV/API/seed tests green.
+- **TS2802 baseline RESOLVED**: next 16's tsconfig codemod added
+  `"target": "ES2017"` (exactly the old diagnostic workaround); standalone
+  `npx tsc --noEmit` now exits 0. The Phase-2 signoff's known console
+  baseline (TS2802 in tests/seed.test.ts) is closed by this migration —
+  recorded as an improvement in M09's docs.

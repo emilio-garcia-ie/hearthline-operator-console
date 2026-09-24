@@ -1,12 +1,13 @@
 import { Card, Text, Title } from "@tremor/react";
 import { listProperties } from "@/domains/property";
 
-export default function PropertiesPage({
+export default async function PropertiesPage({
   searchParams,
 }: {
-  searchParams?: { search?: string };
+  searchParams?: Promise<{ search?: string }>;
 }) {
-  const properties = listProperties(searchParams?.search);
+  const { search } = (await searchParams) ?? {};
+  const properties = listProperties(search);
 
   return (
     <main className="mx-auto max-w-6xl p-6">
@@ -15,7 +16,7 @@ export default function PropertiesPage({
       <form method="get" className="mt-4">
         <input
           name="search"
-          defaultValue={searchParams?.search ?? ""}
+          defaultValue={search ?? ""}
           placeholder="Search name or city…"
           className="w-full max-w-md rounded border px-3 py-2"
         />
