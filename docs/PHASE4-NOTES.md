@@ -56,3 +56,35 @@ eslint-config-next 14.2.35, @tremor/react ^3.18.7.
    `--legacy-peer-deps`. The conflict disappears when M07 removes
    @tremor/react; GATE B (M08) must install WITHOUT the flag (plan §3
    excludes overrides hacks as a permanent state).
+
+## M03 coordinated bump (2026-09-24)
+
+Command: `npm install --legacy-peer-deps next@16.3.6 react@19 react-dom@19
+eslint@^9 eslint-config-next@16.3.6 vitest@5 @types/react@^19
+@types/react-dom@^19` (legacy-peer-deps per M02 note 5: react 19 vs
+@tremor/react peer `^18.0.0`). Follow-up: vitest 5 needs vite as a peer
+(≥6.4) and `--legacy-peer-deps` skips peer auto-install — `npm test`
+failed with `Cannot find package 'vite'` until `npm install
+--legacy-peer-deps -D vite` (vite@8.3.0, satisfies ≥6.4; now explicit in
+devDependencies — no hidden peer trick).
+
+- `npm audit`: **found 0 vulnerabilities**.
+- `npm audit --omit=dev`: **found 0 vulnerabilities**.
+- `npm ls`: react 19.3.0, react-dom 19.3.0 (tremor peer shows `invalid:
+  "^18.0.0"` — expected, resolved by M07 removal), vite 8.3.0, vitest 5.x,
+  eslint 9.x, eslint-config-next 16.3.6, next 16.3.6.
+- Deviation from plan (recorded honestly): next 16's build auto-codemod
+  rewrote `tsconfig.json` (`jsx: preserve` → `react-jsx` + formatting) —
+  verified as the standard next-16 migration, included in this commit.
+- **Red state (expected, named)**:
+  - `npm run lint`: RED — `next lint` no longer exists in 16 ("Invalid
+    project directory provided ... /lint"). → M04.
+  - `npm run build`: compiles; **12 static + 1 dynamic = 13 routes** (the
+    `searchParams` page became dynamic) — but runtime search is silently
+    broken because `searchParams` is now a Promise and the two pages read
+    it synchronously. → M05.
+  - `npm test`: **77/80** — exactly 3 failures, all positive-path hook
+    tests (`post-edit-lint` "allows a lint-clean file", `post-agent-test`
+    "allows a genuinely passing suite", `ci-gate` "allows when every real
+    check passes"), all rooted in the single broken lint command. Every
+    block-a-real-failure test passes — protections intact. → M04/M06.
