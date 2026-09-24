@@ -88,3 +88,20 @@ devDependencies — no hidden peer trick).
     "allows a genuinely passing suite", `ci-gate` "allows when every real
     check passes"), all rooted in the single broken lint command. Every
     block-a-real-failure test passes — protections intact. → M04/M06.
+
+## M04 ESLint 9 flat config (2026-09-24)
+
+- Created `eslint.config.mjs` mirroring the workshop site's proven shape
+  (defineConfig + core-web-vitals + typescript + globalIgnores).
+- Deleted `.eslintrc.json` (was `extends: ["next/core-web-vitals",
+  "next/typescript"]`).
+- `lint` script: `next lint` → `"lint": "eslint ."`.
+- `npm run lint`: **exits 0 on the first run — zero source fixes needed**
+  (the console code was already clean under the equivalent flat rules).
+- `npm test`: unchanged at 77/80 — the same 3 positive-path hook failures.
+  Diagnosis (root cause for M06): the hook test fixtures
+  (`tests/hooks/fixtures.ts:21`) write their own `.eslintrc.json` into the
+  temp project; eslint 9 ignores legacy config files, so the fixtures' lint
+  has no config → the like-for-like fix is a fixture-level flat config in
+  M06, not a hook-semantics change. The repo-level `next lint` breakage
+  recorded in M03 is closed by this task.
