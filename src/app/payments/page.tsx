@@ -1,13 +1,13 @@
-import { Text, Title } from "@tremor/react";
+import { Text, Title } from "@/components/ui";
 import { listPayments } from "@/domains/payments/payment-service";
 import { formatCents } from "@/lib/money";
 
-export default function PaymentsPage({
+export default async function PaymentsPage({
   searchParams,
 }: {
-  searchParams?: { search?: string };
+  searchParams?: Promise<{ search?: string }>;
 }) {
-  const search = searchParams?.search ?? "";
+  const { search = "" } = (await searchParams) ?? {};
   const { rows, total } = listPayments({ search, pageSize: 20 });
 
   return (

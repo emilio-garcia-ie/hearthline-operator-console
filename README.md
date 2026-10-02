@@ -18,6 +18,8 @@ npm run dev
 npm test
 ```
 
+Requires Node.js >= 22.12.
+
 ## Conventions (the only two that matter)
 
 1. Money is integer cents. No floats, ever.

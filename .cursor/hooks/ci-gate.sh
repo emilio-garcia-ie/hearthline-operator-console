@@ -20,7 +20,7 @@ try {
   for (const dependency of ["eslint/bin/eslint.js", "vitest/vitest.mjs", "typescript/bin/tsc"]) {
     if (!fs.existsSync("node_modules/" + dependency)) finish(false);
   }
-  for (const args of [["run", "lint", "--", "--no-cache"], ["test", "--", "--maxWorkers=2", "--minWorkers=1"], ["run", "build"]]) {
+  for (const args of [["run", "lint", "--", "--no-cache"], ["test", "--", "--maxWorkers=2"], ["run", "build"]]) {
     const result = spawnSync("npm", args, { stdio: "ignore", timeout: 180000 });
     if (result.error || result.status !== 0) finish(false);
   }

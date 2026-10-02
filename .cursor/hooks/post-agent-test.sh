@@ -18,7 +18,7 @@ try {
   if (!input || !["completed", "aborted", "error"].includes(input.status) || !Number.isInteger(input.loop_count) || input.loop_count < 0) finish(false);
   if (input.status !== "completed") finish(true);
   if (!fs.existsSync("node_modules/vitest/vitest.mjs")) finish(false);
-  const result = spawnSync("npm", ["test", "--", "--maxWorkers=2", "--minWorkers=1"], { stdio: "ignore", timeout: 120000 });
+  const result = spawnSync("npm", ["test", "--", "--maxWorkers=2"], { stdio: "ignore", timeout: 120000 });
   finish(!result.error && result.status === 0);
 } catch { finish(false); }
 '
