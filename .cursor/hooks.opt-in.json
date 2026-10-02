@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/pre-commit-format.sh",
+        "matcher": "\\bgit\\s+commit\\b",
+        "failClosed": true,
+        "timeout": 40
+      },
+      {
+        "type": "command",
+        "command": ".cursor/hooks/ci-gate.sh",
+        "matcher": "\\bgit\\s+push\\b",
+        "failClosed": true,
+        "timeout": 600
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/post-edit-lint.sh",
+        "timeout": 60
+      }
+    ],
+    "stop": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/post-agent-test.sh",
+        "timeout": 150,
+        "loop_limit": 1
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/skill-eval-trigger.sh",
+        "failClosed": true,
+        "timeout": 15
+      }
+    ]
+  }
+}

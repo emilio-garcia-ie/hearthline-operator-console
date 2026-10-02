@@ -1,0 +1,16 @@
+---
+description: Select Hearthline skills by task and preserve approval boundaries
+globs: .cursor/skills/**, docs/tickets/**
+alwaysApply: false
+---
+
+# Skill triggers
+
+- Diagnosis or HLN-102: `bug-investigator`; stop at an evidence report.
+- Processor migration or HLN-106: `migration-planner`; request design approval before implementation.
+- Service extraction or HLN-107: `refactor-assistant`; preserve public behavior.
+- Export coverage or HLN-109: `test-generator`; distinguish real assertions from future test structure.
+- API documentation or HLN-108: `doc-generator`; derive facts from Zod schemas and route bodies.
+- Diff review: `code-reviewer`; use HLN-104/105 to frame security/performance hypotheses, not assumed defects.
+- Keep existing `spec`, `pr`, and `release-note` skills unchanged. New skills follow their short trigger-and-Steps structure with discoverable description frontmatter.
+- Structural skill evaluation is not evidence that a model selects or follows the skill correctly.

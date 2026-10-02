@@ -1,0 +1,17 @@
+---
+description: Offline hook contracts and separate opt-in registration
+globs: .cursor/hooks/**, .cursor/hooks.opt-in.json, tests/hooks/**
+alwaysApply: false
+---
+
+# Hook patterns
+
+- Source: https://cursor.com/docs/hooks, verified 2026-09-16 in workshop FRESHNESS B01-F04. Use version 1 and explicit type command (the documented default).
+- Never edit existing hooks.json or pre-push-check.sh. New registrations live only in hooks.opt-in.json until separately approved.
+- beforeShellExecution consumes JSON permission on exit 0; exit 2 blocks. Other failures fail open by default; the blocking samples set failClosed true. Host behavior is source-supported, not tested by child processes.
+- pre-commit-format is a staged whitespace check, not a formatter or native Git hook. ci-gate gates only matched Cursor shell requests, not a CI service or every possible push spelling.
+- post-edit-lint maps to afterFileEdit; post-agent-test maps to stop. Their exit 2 indicates local check failure, not reversal or veto of a completed edit/agent turn. Output is {}, with a fixed stderr diagnostic; no automatic follow-up loop.
+- skill-eval-trigger maps to beforeSubmitPrompt and returns continue true/false. It checks six new skills structurally, not model quality.
+- Parse stdin JSON without executing its command or prompt. Use fixed subprocess arguments, constrain file paths to the working project, and never echo payloads or subprocess output that may contain secrets.
+- Run each actual script in isolated fixtures for success, failure, malformed/missing input, and unavailable dependencies. No installs, external integrations, or planted-bug changes in tests.
+- Hook scripts write no logs. tests/hooks/.gitignore excludes any local diagnostic logs.
